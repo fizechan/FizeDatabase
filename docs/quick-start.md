@@ -74,7 +74,7 @@ MySQL --> PDOMiddleware
 <?php
 require_once "vendor/autoload.php";
 
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
 // 基本连接配置
 $config = [
@@ -85,10 +85,10 @@ $config = [
 ];
 
 // 创建数据库连接
-new Db('mysql', $config);
+new DbSingleton('mysql', $config);
 
 // 执行查询
-$result = Db::table('users')->select();
+$result = DbSingleton::table('users')->select();
 ```
 
 ### 基本 CRUD 操作
@@ -97,7 +97,7 @@ $result = Db::table('users')->select();
 <?php
 require_once "vendor/autoload.php";
 
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
 $config = [
     'host'     => 'localhost',
@@ -106,27 +106,27 @@ $config = [
     'dbname'   => 'test_db'
 ];
 
-new Db('mysql', $config);
+new DbSingleton('mysql', $config);
 
 // 插入数据
 $insertData = [
     'name' => '张三',
     'email' => 'zhangsan@example.com'
 ];
-Db::table('users')->insert($insertData);
+DbSingleton::table('users')->insert($insertData);
 
 // 查询数据
-$users = Db::table('users')
+$users = DbSingleton::table('users')
     ->where(['name' => '张三'])
     ->select();
 
 // 更新数据
-Db::table('users')
+DbSingleton::table('users')
     ->where(['name' => '张三'])
     ->update(['email' => 'newemail@example.com']);
 
 // 删除数据
-Db::table('users')
+DbSingleton::table('users')
     ->where(['name' => '张三'])
     ->delete();
 ```

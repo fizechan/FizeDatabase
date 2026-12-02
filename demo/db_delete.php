@@ -1,7 +1,7 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
 $config = [
     'host'     => 'localhost',
@@ -10,8 +10,8 @@ $config = [
     'dbname'   => 'gm_test'
 ];
 
-new Db('mysql', $config);
+new DbSingleton('mysql', $config);
 
-$result = Db::table('user')->where(['id' => 73])->delete();
+$result = DbSingleton::table('user')->where(['id' => 73])->delete();
 var_dump($result);
-var_dump(Db::getLastSql(true));
+var_dump(DbSingleton::getLastSql(true));

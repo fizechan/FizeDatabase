@@ -15,7 +15,7 @@ class Query
     /**
      * @var string 实际使用Query类名
      */
-    protected static $class;
+    protected static string $class;
 
     /**
      * 初始化

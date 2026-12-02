@@ -10,7 +10,7 @@
 <?php
 require_once "vendor/autoload.php";
 
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
 // MySQL PDO 连接
 $config = [
@@ -21,11 +21,11 @@ $config = [
     'port'     => 3306,
     'charset'  => 'utf8mb4'
 ];
-new Db('mysql', $config);
+new DbSingleton('mysql', $config);
 
 // 指定模式
-new Db('mysql', $config, 'pdo');    // PDO 模式
-new Db('mysql', $config, 'mysqli'); // MySQLi 模式
+new DbSingleton('mysql', $config, 'pdo');    // PDO 模式
+new DbSingleton('mysql', $config, 'mysqli'); // MySQLi 模式
 ```
 
 ### 条件查询
@@ -104,25 +104,25 @@ list($total, $rows, $pages) = Db::table('users')
 ## 事务处理
 
 ```php
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
-Db::startTrans();
+DbSingleton::startTrans();
 try {
     // 扣减库存
-    Db::table('products')
+    DbSingleton::table('products')
         ->where(['id' => 1])
         ->update(['stock' => ['stock - 1']]);
 
     // 插入订单
-    Db::table('orders')->insert([
+    DbSingleton::table('orders')->insert([
         'product_id' => 1,
         'quantity'   => 1,
         'status'     => 'pending'
     ]);
 
-    Db::commit();
+    DbSingleton::commit();
 } catch (\Exception $e) {
-    Db::rollback();
+    DbSingleton::rollback();
     throw $e;
 }
 ```

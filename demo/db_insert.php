@@ -1,7 +1,7 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
 //设置默认连接
 $config = [
@@ -11,18 +11,18 @@ $config = [
     'dbname'   => 'gm_test'
 ];
 
-new Db('mysql', $config);
+new DbSingleton('mysql', $config);
 
 $data = [
     'name'     => "!乱/七\八'糟\"的*字?符%串`一#大@堆(123",
     'add_time' => time()
 ];
-$rst = Db::table('user')->insert($data);
+$rst = DbSingleton::table('user')->insert($data);
 var_dump($rst);  //受影响行数(1)
 echo "<br/>";
-$sql = Db::getLastSql(true);
+$sql = DbSingleton::getLastSql(true);
 print_r($sql);
 
 
-$id = Db::table('user')->insertGetId($data);
+$id = DbSingleton::table('user')->insertGetId($data);
 var_dump($id);  //自增ID或则序列号

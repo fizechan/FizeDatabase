@@ -1,7 +1,7 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
 //设置默认连接
 $config = [
@@ -11,9 +11,9 @@ $config = [
     'dbname'   => 'gm_test'
 ];
 
-new Db('mysql', $config, 'pdo');
+new DbSingleton('mysql', $config, 'pdo');
 
-$rows = Db::table('user')
+$rows = DbSingleton::table('user')
     ->where([
         'name' => ['LIKE', '陈峰展%']
     ])
@@ -29,7 +29,7 @@ $config = [
     'dbname'   => 'gm_test2',
     'prefix'   => 'gm_'
 ];
-$db = Db::connect('mysql', $config);
+$db = DbSingleton::connect('mysql', $config);
 
 $rows = $db
     ->table('admin')

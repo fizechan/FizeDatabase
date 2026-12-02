@@ -156,15 +156,15 @@ Reset --> End
 ```
 
 ```php
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 
-Db::startTrans();
+DbSingleton::startTrans();
 try {
-    Db::table('users')->insert(['name' => '张三']);
-    Db::table('logs')->insert(['action' => 'create_user']);
-    Db::commit();
+    DbSingleton::table('users')->insert(['name' => '张三']);
+    DbSingleton::table('logs')->insert(['action' => 'create_user']);
+    DbSingleton::commit();
 } catch (\Exception $e) {
-    Db::rollback();
+    DbSingleton::rollback();
     throw $e;
 }
 ```

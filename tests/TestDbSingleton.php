@@ -2,10 +2,10 @@
 
 namespace Tests;
 
-use Fize\Database\Db;
+use Fize\Database\DbSingleton;
 use PHPUnit\Framework\TestCase;
 
-class TestDb extends TestCase
+class TestDbSingleton extends TestCase
 {
 
     public function testConnect()
